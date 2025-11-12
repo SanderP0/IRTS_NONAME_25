@@ -14,6 +14,7 @@ package body Motor_Task is
       Start, Finish : Time;
       Exec_Time     : Duration;
       Counter       : Integer := 0;
+      State_Error   : exception;
    begin
       loop
          case Control_Data.Get_State is
@@ -30,13 +31,15 @@ package body Motor_Task is
                Drive (Stop);
 
             when others     =>
-               raise Constraint_Error with "Unknown State_Type value";
+               raise State_Error with "Unknown State_Type value";
          end case;
 
          Next := Next + Period;
          delay until Next;
       end loop;
    exception
+      when E : State_Error =>
+         Put_Line (Exception_Message (E));
       when others =>
          Put_Line ("[MOTOR] Exception!");
    end Motor;

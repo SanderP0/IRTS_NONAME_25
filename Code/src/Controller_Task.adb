@@ -33,7 +33,7 @@ package body Controller_Task is
       end loop;
    exception
       when others =>
-         Put_Line ("[CTRL] Exception in controller task");
+         Put_Line ("[CTRL] Exception");
    end Controller;
 
 end Controller_Task;

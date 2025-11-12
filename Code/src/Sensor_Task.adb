@@ -32,7 +32,7 @@ package body Sensor_Task is
       end loop;
    exception
       when others =>
-         Put_Line ("[SENSOR] Other crazy Exception!");
+         Put_Line ("[SENSOR] Exception!");
 
    end Sensor;
 end Sensor_Task;
