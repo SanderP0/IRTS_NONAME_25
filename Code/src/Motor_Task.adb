@@ -18,19 +18,25 @@ package body Motor_Task is
    begin
       loop
          case Control_Data.Get_State is
-            when turn_left  =>
+            when turn_left    =>
                Drive (Yaw_Left, (4000, 4000, 4000, 4000));
 
-            when turn_right =>
+            when turn_right   =>
                Drive (Yaw_Right, (4000, 4000, 4000, 4000));
 
-            when forward    =>
+            when forward      =>
                Drive (Forward, (4000, 4000, 4000, 4000));
 
-            when Stop       =>
+            when Strafe_Right =>
+               Drive (Strafe_Right, (4000, 4000, 4000, 4000));
+
+            when Strafe_Left  =>
+               Drive (Strafe_Left, (4000, 4000, 4000, 4000));
+
+            when Stop         =>
                Drive (Stop);
 
-            when others     =>
+            when others       =>
                raise State_Error with "Unknown State_Type value";
          end case;
 
